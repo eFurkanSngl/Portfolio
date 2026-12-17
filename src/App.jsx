@@ -105,9 +105,14 @@ const copy = {
     gameCornerText: "Portföyü gezerken kısa bir mola vermek isteyenler için sayfanın içine küçük bir canvas oyun koydum.",
     gameCornerBadge: "Mini oyun",
     gameCornerOpen: "Tam ekranda aç",
-    projectsTitle: "Seçilmiş projeler",
-    projectsText:
-      "Yayımlanmış oyunlar, gameplay prototipleri ve Unity Editor araçları.",
+    projectsTitle: "Projeler",
+    projectsText: "Yayımladığım Unity oyunları ve geliştirme araçlarım.",
+    featuredGames: "Öne Çıkan Oyunlar",
+    developerTools: "Geliştirici Araçları",
+    otherProjects: "Diğer Projeler",
+    projectFilters: "Diğer projeleri filtrele",
+    toolsIntro: "Unity projelerinde geliştirme, inceleme ve test dağıtımı için hazırladığım iki ayrı araç.",
+    githubRepository: "GitHub deposu",
     allFilter: "Tümü",
     watchVideo: "Videoyu izle",
     visitProject: "Projeye git",
@@ -195,9 +200,14 @@ const copy = {
     gameCornerText: "A small canvas game embedded into the portfolio for visitors who want a quick break while browsing.",
     gameCornerBadge: "Mini game",
     gameCornerOpen: "Open full screen",
-    projectsTitle: "Selected projects",
-    projectsText:
-      "Published games, gameplay prototypes and Unity Editor tools.",
+    projectsTitle: "Projects",
+    projectsText: "My published Unity games and development tools.",
+    featuredGames: "Featured Games",
+    developerTools: "Developer Tools",
+    otherProjects: "Other Projects",
+    projectFilters: "Filter other projects",
+    toolsIntro: "Two separate tools I built for Unity development, review and test distribution.",
+    githubRepository: "GitHub repository",
     allFilter: "All",
     watchVideo: "Watch video",
     visitProject: "Visit project",
@@ -237,10 +247,21 @@ const projects = [
     title: "SGL Game Studio Base",
     status: { tr: "Açık kaynak", en: "Open source" },
     description: {
-      tr: "Unity projeleri için 11 Codex becerisi ve 7 boş Markdown şablonu hazırladım. Geliştirici bir sonraki işi seçer ve kararının gerekçesini proje dosyalarında saklar.",
-      en: "I built 11 Codex skills and seven blank Markdown templates for Unity. Developers choose what to tackle next and record their reasoning alongside the project.",
+      tr: "Unity projeleri için 11 proje kapsamlı Codex becerisi ve 7 Markdown şablonu hazırladım. Kit Tile Clubs prototipinde kurulu ve geliştirme, kod incelemesi ve QA sırasında alınan kararları proje dosyalarında tutmak için tasarlandı.",
+      en: "I built 11 project-scoped Codex skills and seven Markdown templates for Unity. The toolkit is installed in my Tile Clubs prototype and is designed to keep development decisions, code review and QA notes alongside the project.",
     },
     image: "sgl-game-studio-base.svg",
+    evidenceImage: "sgl-studio-real-discovery.png",
+    evidenceAlt: {
+      tr: "Codex app-server çıktısı: iki ayrı yerel test projesinde 11 beceri, keşif hatası yok.",
+      en: "Codex app-server output: 11 skills and zero discovery errors in each of two local test projects.",
+    },
+    video: "sgl-studio-verified-demo.mp4",
+    videoLabel: { tr: "Codex test demosunu izle", en: "Watch Codex test demo" },
+    videoNote: {
+      tr: "Gerçek Codex keşif ve günlük ayrımı kontrolleri. Unity derlemesi veya oynanış kaydı değil.",
+      en: "Real Codex discovery and journal-isolation checks. Not a Unity build or gameplay recording.",
+    },
     tags: ["Unity", "Codex", "Markdown", "MIT"],
     category: "Tools",
     accent: "#a78bfa",
@@ -251,10 +272,16 @@ const projects = [
     title: "CI/CD Pipeline",
     status: { tr: "Deneysel", en: "Experimental" },
     description: {
-      tr: "Unity için Android EditMode testleri ve APK/AAB derlemesi ile iOS için Xcode ve IPA adımlarını tasarladım. Google Play Internal Testing ve TestFlight isteğe bağlı. Gerçek derleme ve mağaza teslimi henüz doğrulanmadı.",
-      en: "I designed a Unity pipeline for EditMode tests and Android APK/AAB builds, plus an Xcode-to-IPA flow for iOS. Google Play Internal Testing and TestFlight are optional. Real builds and store delivery remain unverified.",
+      tr: "Android için Unity EditMode testleri, APK/AAB derleme ve Google Play Internal Testing adımlarını tasarladım. Gerçek derleme ve mağaza teslimi henüz doğrulanmadı. iOS ve TestFlight bu sürümde yok.",
+      en: "I designed a Unity pipeline for Android EditMode tests, APK/AAB builds and Google Play Internal Testing. Real builds and store delivery remain unverified. iOS and TestFlight are not in this revision.",
     },
     image: "sgl-unity-cicd.svg",
+    video: "sgl-ci-source-walkthrough.mp4",
+    videoLabel: { tr: "İş akışı incelemesini izle", en: "Watch workflow walkthrough" },
+    videoNote: {
+      tr: "Kaynak kod ve yerel kontroller. Çalışmış bir Actions derlemesi veya mağaza teslimi gösterilmiyor.",
+      en: "Source code and local checks. Does not show a completed Actions build or store delivery.",
+    },
     tags: ["Unity", "GitHub Actions", "GameCI", "Fastlane"],
     category: "Tools",
     accent: "#f97316",
@@ -348,8 +375,8 @@ const projects = [
   },
   {
     id: "fill-the-block",
-    title: "Fill The Block",
-    status: { tr: "Google Play", en: "Google Play" },
+    title: "Fill The Blocks",
+    status: { tr: "Google Play’de", en: "Available on Google Play" },
     description: {
       tr: "Grid tabanlı mobil puzzle oyunu. ScriptableObject data akışı, object pooling, localized grid validation, particle pooling, audio/haptic servisleri ve Google Play süreci içerir.",
       en: "A grid-based mobile puzzle game with ScriptableObject data flow, object pooling, localized grid validation, particle pooling, audio/haptic services and Google Play workflow.",
@@ -558,13 +585,14 @@ const focusItems = [
   },
 ];
 
+const featuredGameIds = ["car-stack", "fill-the-block"];
+const developerToolIds = ["sgl-game-studio-base", "sgl-unity-ci-cd"];
+const otherProjects = projects.filter(({ id }) => !featuredGameIds.includes(id) && !developerToolIds.includes(id));
+const projectById = new Map(projects.map((project) => [project.id, project]));
+
 const projectOrder = [
-  "sgl-game-studio-base",
-  "sgl-unity-ci-cd",
-  "car-stack",
   "unity-level-generator",
   "color-blast-match",
-  "fill-the-block",
   "level-generator",
   "unity-folder-forge",
   "find-the-differences",
@@ -627,21 +655,35 @@ function App() {
   }, []);
 
   const filters = useMemo(
-    () => ["All", ...Array.from(new Set(projects.map((project) => project.category)))],
+    () => ["All", ...Array.from(new Set(otherProjects.map((project) => project.category)))],
     [],
   );
 
   const filteredProjects = useMemo(() => {
     const scopedProjects =
       activeFilter === "All"
-        ? projects
-        : projects.filter((project) => project.category === activeFilter);
+        ? otherProjects
+        : otherProjects.filter((project) => project.category === activeFilter);
 
     return [...scopedProjects].sort(
       (first, second) => projectOrder.indexOf(first.id) - projectOrder.indexOf(second.id),
     );
   }, [activeFilter]);
 
+  const renderProjectCard = (project) => (
+    <ProjectCard
+      key={project.id}
+      lang={lang}
+      project={project}
+      t={t}
+      onOpenVideo={() => {
+        recordPortfolioEvent("video_open", { projectId: project.id, label: project.title });
+        setVideo(project);
+      }}
+      onOpenPending={() => setPendingOpen(true)}
+      onTrackEvent={recordPortfolioEvent}
+    />
+  );
   const activePlayProject = googlePlayProjects[playIndex];
   const onPrevPlay = () => {
     setPlayIndex((current) => (current - 1 + googlePlayProjects.length) % googlePlayProjects.length);
@@ -687,41 +729,47 @@ function App() {
       </section>
 
       <section className="section section--projects" id="projects">
-        <div className="section__heading">
+        <header className="section__heading">
           <div>
             <h2>{t.projectsTitle}</h2>
             <p>{t.projectsText}</p>
           </div>
-          <div className="filters" aria-label="Project filters">
-            {filters.map((filter) => (
-              <button
-                className={activeFilter === filter ? "filter is-active" : "filter"}
-                aria-pressed={activeFilter === filter}
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                type="button"
-              >
-                {filter === "All" ? t.allFilter : filter}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="project-grid" key={activeFilter}>
-          {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              lang={lang}
-              project={project}
-              t={t}
-              onOpenVideo={() => {
-                recordPortfolioEvent("video_open", { projectId: project.id, label: project.title });
-                setVideo(project);
-              }}
-              onOpenPending={() => setPendingOpen(true)}
-              onTrackEvent={recordPortfolioEvent}
-            />
-          ))}
+        </header>
+        <div className="project-groups">
+          <section className="project-group" aria-labelledby="featured-games-title">
+            <h3 id="featured-games-title">{t.featuredGames}</h3>
+            <div className="project-grid">
+              {featuredGameIds.map((id) => renderProjectCard(projectById.get(id)))}
+            </div>
+          </section>
+          <section className="project-group project-group--tools" id="developer-tools" aria-labelledby="developer-tools-title">
+            <h3 id="developer-tools-title">{t.developerTools}</h3>
+            <p>{t.toolsIntro}</p>
+            <div className="project-grid">
+              {developerToolIds.map((id) => renderProjectCard(projectById.get(id)))}
+            </div>
+          </section>
+          <section className="project-group" aria-labelledby="other-projects-title">
+            <div className="project-group__head">
+              <h3 id="other-projects-title">{t.otherProjects}</h3>
+              <div className="filters" role="group" aria-label={t.projectFilters}>
+                {filters.map((filter) => (
+                  <button
+                    className={activeFilter === filter ? "filter is-active" : "filter"}
+                    aria-pressed={activeFilter === filter}
+                    key={filter}
+                    onClick={() => setActiveFilter(filter)}
+                    type="button"
+                  >
+                    {filter === "All" ? t.allFilter : filter}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="project-grid" key={activeFilter}>
+              {filteredProjects.map(renderProjectCard)}
+            </div>
+          </section>
         </div>
       </section>
 
@@ -914,7 +962,7 @@ function App() {
 
       <footer>{t.footer}</footer>
 
-      {video && <VideoModal project={video} t={t} onClose={() => setVideo(null)} />}
+      {video && <VideoModal project={video} lang={lang} t={t} onClose={() => setVideo(null)} />}
       {pendingOpen && <PendingModal t={t} onClose={() => setPendingOpen(false)} />}
       {adminOpen && <AdminModal t={t} onClose={() => setAdminOpen(false)} />}
     </main>
@@ -1034,6 +1082,21 @@ function ReleaseDiagram({ lang }) {
   );
 }
 
+function StudioWorkflowGraphic({ lang }) {
+  const stages = lang === "tr"
+    ? [[Code2, "Geliştir"], [ShieldCheck, "İncele"], [FlaskConical, "Test et"]]
+    : [[Code2, "Develop"], [ShieldCheck, "Review"], [FlaskConical, "Test"]];
+  return (
+    <div className="studio-workflow" aria-hidden="true">
+      <div className="studio-workflow__steps">
+        {stages.map(([Icon, label]) => (
+          <span key={label}><Icon size={25} /><strong>{label}</strong></span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, t }) {
   const trackProjectClick = (label) => {
     onTrackEvent("project_click", { projectId: project.id, label });
@@ -1044,7 +1107,9 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
       <div className="project-card__media">
         {project.id === "sgl-unity-ci-cd"
           ? <ReleaseDiagram lang={lang} />
-          : <img src={asset(project.image)} alt={project.title} loading="lazy" decoding="async" />}
+          : project.id === "sgl-game-studio-base" && !project.evidenceImage
+            ? <StudioWorkflowGraphic lang={lang} />
+            : <img src={asset(project.evidenceImage ?? project.image)} alt={project.evidenceAlt?.[lang] ?? project.title} loading="lazy" decoding="async" />}
         <span className="project-card__status">{project.status[lang]}</span>
       </div>
       <div className="project-card__body">
@@ -1061,7 +1126,7 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
           {project.video && (
             <button className="icon-button" onClick={onOpenVideo} type="button">
               <Play size={16} />
-              {t.watchVideo}
+              {project.videoLabel?.[lang] ?? t.watchVideo}
             </button>
           )}
           {project.play && (
@@ -1104,13 +1169,13 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
           {project.github && (
             <a
               className="icon-button"
-              href={readmeLink(project.github)}
+              href={developerToolIds.includes(project.id) ? project.github : readmeLink(project.github)}
               target="_blank"
               rel="noreferrer"
               onClick={() => trackProjectClick(`${project.title} technical details`)}
             >
-              <Code2 size={16} />
-              {t.technicalDetails}
+              {developerToolIds.includes(project.id) ? <Github size={16} aria-hidden="true" /> : <Code2 size={16} aria-hidden="true" />}
+              {developerToolIds.includes(project.id) ? t.githubRepository : t.technicalDetails}
             </a>
           )}
         </div>
@@ -1119,11 +1184,24 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
   );
 }
 
-function VideoModal({ onClose, project, t }) {
+function VideoModal({ onClose, project, lang, t }) {
+  const panelRef = useRef(null);
+  const closeRef = useRef(null);
   useEffect(() => {
+    const previousFocus = document.activeElement;
+    closeRef.current?.focus();
     const onKeyDown = (event) => {
-      if (event.key === "Escape") {
-        onClose();
+      if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+      const controls = [...(panelRef.current?.querySelectorAll("button, video[controls], a[href]") ?? [])];
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
       }
     };
 
@@ -1133,6 +1211,7 @@ function VideoModal({ onClose, project, t }) {
     return () => {
       document.body.classList.remove("modal-open");
       document.removeEventListener("keydown", onKeyDown);
+      previousFocus?.focus();
     };
   }, [onClose]);
 
@@ -1142,16 +1221,19 @@ function VideoModal({ onClose, project, t }) {
     <div className="modal" onClick={onClose} role="presentation">
       <div
         className={`modal__panel${project.gallery?.length ? " modal__panel--media" : ""}`}
+        ref={panelRef}
         onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true"
+        aria-labelledby="video-modal-title" aria-describedby={project.videoNote ? "video-modal-note" : undefined}
       >
-        <button className="modal__close" onClick={onClose} type="button" aria-label="Close video">
+        <button ref={closeRef} className="modal__close" onClick={onClose} type="button" aria-label={lang === "tr" ? "Videoyu kapat" : "Close video"}>
           <X size={20} />
         </button>
         <div className="modal__heading">
           <BriefcaseBusiness size={18} />
-          <h3>{project.title}</h3>
+          <h3 id="video-modal-title">{project.title}</h3>
         </div>
-        <video controls autoPlay playsInline preload="metadata" poster={asset(project.image)}>
+        {project.videoNote && <p id="video-modal-note" className="modal__video-note">{project.videoNote[lang]}</p>}
+        <video controls autoPlay={!developerToolIds.includes(project.id)} playsInline preload="metadata" poster={asset(project.evidenceImage ?? project.image)}>
           <source src={asset(project.video)} type={type} />
           {t.watchVideo}
         </video>
