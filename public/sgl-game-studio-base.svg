@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+<title id="title">SGL Game Studio Base toolkit</title>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#151932"/><stop offset="1" stop-color="#211a33"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#abb8ff" opacity=".11"/></pattern></defs>
+<rect width="800" height="450" fill="url(#bg)"/><rect width="800" height="450" fill="url(#grid)"/>
+<g stroke-linejoin="round" stroke-width="3">
+<path d="m400 82 104 55-104 56-104-56z" fill="#667efa" stroke="#c7d2ff"/><path d="m296 137 104 56v53l-104-55z" fill="#3c468f" stroke="#7b92ef"/>
+<path d="m400 193 104-56v54l-104 55z" fill="#252953" stroke="#7b92ef"/><path d="m296 208 104 55 104-55M296 226l104 55 104-55" fill="none" stroke="#7b92ef" opacity=".7"/>
+<path d="m382 124-23 13 23 13m36-26 23 13-23 13" fill="none" stroke="#fff"/></g>
+<text x="400" y="345" text-anchor="middle" font-family="system-ui,sans-serif" font-size="42" font-weight="750" fill="#fff">SGL Game Studio Base</text>
+<text x="400" y="380" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="550" letter-spacing="3" fill="#c0ccff">UNITY / CODEX</text>
+</svg>

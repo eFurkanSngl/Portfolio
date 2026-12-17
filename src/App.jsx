@@ -233,12 +233,26 @@ const copy = {
 
 const projects = [
   {
-    id: "sgl-unity-ci-cd",
-    title: "SGL Unity CI/CD",
-    status: { tr: "Geliştiriliyor", en: "In Development" },
+    id: "sgl-game-studio-base",
+    title: "SGL Game Studio Base",
+    status: { tr: "Açık kaynak", en: "Open source" },
     description: {
-      tr: "SGL Games için Unity EditMode testlerini ve Android derlemesini GitHub Actions ile otomatikleştiren bir şablon geliştirdim. İmzalı AAB paketini Fastlane ile Google Play Internal Testing’e gönderen ayrı bir iş akışı yazdım. Canlı mağaza testi bekliyor. iOS için TestFlight dağıtımı planlanıyor.",
-      en: "I built a reusable GitHub Actions pipeline for SGL Games to run Unity EditMode tests and build Android games. A separate Fastlane workflow uploads a signed AAB to Google Play Internal Testing. A live store test is pending. TestFlight delivery for iOS is planned.",
+      tr: "Unity projeleri için 11 Codex becerisi ve 7 boş Markdown şablonu hazırladım. Geliştirici bir sonraki işi seçer ve kararının gerekçesini proje dosyalarında saklar.",
+      en: "I built 11 Codex skills and seven blank Markdown templates for Unity. Developers choose what to tackle next and record their reasoning alongside the project.",
+    },
+    image: "sgl-game-studio-base.svg",
+    tags: ["Unity", "Codex", "Markdown", "MIT"],
+    category: "Tools",
+    accent: "#a78bfa",
+    github: "https://github.com/eFurkanSngl/SGL-Game-Studio-Base",
+  },
+  {
+    id: "sgl-unity-ci-cd",
+    title: "CI/CD Pipeline",
+    status: { tr: "Deneysel", en: "Experimental" },
+    description: {
+      tr: "Unity için Android EditMode testleri ve APK/AAB derlemesi ile iOS için Xcode ve IPA adımlarını tasarladım. Google Play Internal Testing ve TestFlight isteğe bağlı. Gerçek derleme ve mağaza teslimi henüz doğrulanmadı.",
+      en: "I designed a Unity pipeline for EditMode tests and Android APK/AAB builds, plus an Xcode-to-IPA flow for iOS. Google Play Internal Testing and TestFlight are optional. Real builds and store delivery remain unverified.",
     },
     image: "sgl-unity-cicd.svg",
     tags: ["Unity", "GitHub Actions", "GameCI", "Fastlane"],
@@ -545,6 +559,7 @@ const focusItems = [
 ];
 
 const projectOrder = [
+  "sgl-game-studio-base",
   "sgl-unity-ci-cd",
   "car-stack",
   "unity-level-generator",
