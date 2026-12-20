@@ -247,20 +247,21 @@ const projects = [
     title: "SGL Game Studio Base",
     status: { tr: "Açık kaynak", en: "Open source" },
     description: {
-      tr: "Unity projeleri için 12 proje kapsamlı Codex becerisi ve 8 Markdown şablonu hazırladım. Kit Tile Clubs prototipinde kurulu. Yeni Game Design becerisi referans oynanışını incelemeyi, tasarım kararlarını kaydetmeyi ve oyun hissi, arayüz ile pazarlama için iş özetleri hazırlamayı sağlıyor.",
-      en: "I built 12 project-scoped Codex skills and eight Markdown templates for Unity. The toolkit is installed in my Tile Clubs prototype. The new Game Design skill helps analyze reference gameplay, record design decisions and prepare briefs for game feel, UI and marketing.",
+      tr: "Unity projelerim için 13 Codex becerisi ve 9 Markdown şablonu hazırladım. Proje Yöneticisi ile ilk sürümün kapsamını belirleyip PLAN.md’ye kaydediyorum. Ayrı bir sohbette Game Design bu planı okuyup mekanikleri ve test ölçütlerini netleştiriyor.",
+      en: "I built 13 Codex skills and 9 Markdown templates for Unity. I work with the Project Manager to define the first playable version and save the scope in PLAN.md. In a separate chat, Game Design reads that plan to define mechanics and test criteria.",
     },
     image: "sgl-game-studio-base.svg",
-    evidenceImage: "sgl-studio-real-discovery.png",
+    evidenceImage: "sgl-studio-plan-13.png",
     evidenceAlt: {
-      tr: "Önceki sürümden Codex çıktısı: iki ayrı yerel test projesinde 11 beceri, keşif hatası yok.",
-      en: "Previous-version Codex output: 11 skills and zero discovery errors in each of two local test projects.",
+      tr: "SGL Game Studio Base, tek proje planı ve 13 Codex becerisi",
+      en: "SGL Game Studio Base, one project plan and 13 Codex skills",
     },
-    video: "sgl-studio-verified-demo.mp4",
-    videoLabel: { tr: "Önceki sürüm demosu (11 beceri)", en: "Previous-version demo (11 skills)" },
+    video: "sgl-studio-plan-13.mp4",
+    subtitles: { tr: "sgl-studio-plan-13.tr.vtt", en: "sgl-studio-plan-13.en.vtt" },
+    videoLabel: { tr: "Örnek akışı izle", en: "Watch the walkthrough" },
     videoNote: {
-      tr: "Önceki 11 becerili sürümün Codex keşif ve günlük ayrımı kontrolleri. Yeni Game Design becerisini, Unity derlemesini veya oynanışı göstermez.",
-      en: "Codex discovery and journal-isolation checks from the previous 11-skill release. It does not show the new Game Design skill, a Unity build or gameplay.",
+      tr: "Gece Postası örneğinde bir tasarım kararının nasıl test edileceğini gösteriyorum. Son bölümde iki yerel projedeki gerçek kurulum kontrolleri var. İngilizce anlatım, Türkçe altyazı.",
+      en: "An illustrated example follows one design decision in Night Shift Courier through to a test case. The final section shows actual installation checks from two local projects.",
     },
     tags: ["Unity", "Codex", "Markdown", "MIT"],
     category: "Tools",
@@ -1235,6 +1236,10 @@ function VideoModal({ onClose, project, lang, t }) {
         {project.videoNote && <p id="video-modal-note" className="modal__video-note">{project.videoNote[lang]}</p>}
         <video controls autoPlay={!developerToolIds.includes(project.id)} playsInline preload="metadata" poster={asset(project.evidenceImage ?? project.image)}>
           <source src={asset(project.video)} type={type} />
+          {project.subtitles && Object.entries(project.subtitles).map(([code, file]) => (
+            <track key={code} kind="subtitles" src={asset(file)} srcLang={code}
+              label={code === "tr" ? "Türkçe" : "English"} default={lang === code} />
+          ))}
           {t.watchVideo}
         </video>
         {project.gallery?.length > 0 && (
