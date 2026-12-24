@@ -247,8 +247,8 @@ const projects = [
     title: "SGL Game Studio Base",
     status: { tr: "Açık kaynak", en: "Open source" },
     description: {
-      tr: "Unity için 13 Codex becerisi ve 9 Markdown şablonu hazırladım. Proje Yöneticisi ve Game Design aynı planı kullanıyor. UI/UX, Game Design, Marketing ve QA için OpenGame MCP ile isteğe bağlı görsel araştırma adımları ekledim.",
-      en: "I built 13 Codex skills and 9 Markdown templates for Unity. The Project Manager and Game Design share one plan. I added optional OpenGame MCP reference lookups for UI/UX, Game Design, Marketing and QA.",
+      tr: "Unity projelerim için 13 Codex becerisi ve 9 şablon geliştirdim. Game Design ile mekaniği test ediyor, 20 UI kaynağıyla ekranları değerlendiriyorum. Pakete mobil FBX kontrolleri, mağaza görselleri ve oyun reklamlarını Animation Studio’ya aktaran bir iş akışı ekledim.",
+      en: "I built 13 Codex skills and 9 templates for Unity projects. The toolkit connects gameplay tests with 20 UI references, mobile FBX checks and store screenshots. A video brief carries gameplay footage and shot requirements into Animation Studio.",
     },
     image: "sgl-game-studio-base.svg",
     evidenceImage: "sgl-studio-plan-13.png",
