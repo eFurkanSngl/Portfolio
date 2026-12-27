@@ -247,21 +247,30 @@ const projects = [
     title: "SGL Game Studio Base",
     status: { tr: "Açık kaynak", en: "Open source" },
     description: {
-      tr: "Unity projelerim için 13 Codex becerisi ve 9 şablon geliştirdim. Game Design ile mekaniği test ediyor, 20 UI kaynağıyla ekranları değerlendiriyorum. Pakete mobil FBX kontrolleri, mağaza görselleri ve oyun reklamlarını Animation Studio’ya aktaran bir iş akışı ekledim.",
-      en: "I built 13 Codex skills and 9 templates for Unity projects. The toolkit connects gameplay tests with 20 UI references, mobile FBX checks and store screenshots. A video brief carries gameplay footage and shot requirements into Animation Studio.",
+      tr: "Unity projelerim için 14 Codex becerisi ve 9 şablon geliştirdim. Tile Match’te aynı tahtayı ayrı test sahnelerinde açtım. Üç malzemeyi ve dört hareketi yan yana deneyip her hareketin zamanlamasını ayrı seçtim.",
+      en: "I built 14 Codex skills and 9 templates for Unity projects. In Tile Match, I compared three materials and four interactions on the same board in isolated test scenes, choosing the timing for each interaction separately.",
     },
     image: "sgl-game-studio-base.svg",
-    evidenceImage: "sgl-studio-plan-13.png",
+    evidenceImage: "sgl-test-scenes.jpg",
     evidenceAlt: {
-      tr: "SGL Game Studio Base, tek proje planı ve 13 Codex becerisi",
-      en: "SGL Game Studio Base, one project plan and 13 Codex skills",
+      tr: "Aynı Tile Match tahtasında üç farklı taş yüzeyi",
+      en: "Three tile finishes on the same Tile Match board",
     },
-    video: "sgl-studio-plan-13.mp4",
-    subtitles: { tr: "sgl-studio-plan-13.tr.vtt", en: "sgl-studio-plan-13.en.vtt" },
-    videoLabel: { tr: "Örnek akışı izle", en: "Watch the walkthrough" },
+    video: "sgl-test-scenes.mp4",
+    videoLabel: { tr: "A/B/C testini izle", en: "Watch the A/B/C test" },
     videoNote: {
-      tr: "Gece Postası örneğinde bir tasarım kararının nasıl test edileceğini gösteriyorum. Son bölümde iki yerel projedeki gerçek kurulum kontrolleri var. İngilizce anlatım, Türkçe altyazı.",
-      en: "An illustrated example follows one design decision in Night Shift Courier through to a test case. The final section shows actual installation checks from two local projects.",
+      tr: "Unity kaydı · 13 sn · Sessiz. Dokunma ve dizilme için B, çarpma ve aydınlanma için A seçildi. Seçimler test sahnesine ait.",
+      en: "Unity capture · 13 s · Silent. I chose B for taps and board entrance, A for impacts and the unlock fade. These are test scene selections.",
+    },
+    walkthrough: {
+      evidenceImage: "sgl-studio-plan-13.png",
+      video: "sgl-studio-plan-13.mp4",
+      subtitles: { tr: "sgl-studio-plan-13.tr.vtt", en: "sgl-studio-plan-13.en.vtt" },
+      videoLabel: { tr: "Örnek akışı izle", en: "Watch the walkthrough" },
+      videoNote: {
+        tr: "Gece Postası örneğinde bir tasarım kararının nasıl test edileceğini gösteriyorum. Son bölümde iki yerel projedeki gerçek kurulum kontrolleri var. İngilizce anlatım, Türkçe altyazı.",
+        en: "An illustrated example follows one design decision in Night Shift Courier through to a test case. The final section shows actual installation checks from two local projects.",
+      },
     },
     tags: ["Unity", "Codex", "OpenGame MCP", "Markdown", "MIT"],
     category: "Tools",
@@ -677,9 +686,9 @@ function App() {
       lang={lang}
       project={project}
       t={t}
-      onOpenVideo={() => {
+      onOpenVideo={(clip = project) => {
         recordPortfolioEvent("video_open", { projectId: project.id, label: project.title });
-        setVideo(project);
+        setVideo(clip);
       }}
       onOpenPending={() => setPendingOpen(true)}
       onTrackEvent={recordPortfolioEvent}
@@ -1125,9 +1134,15 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
         </div>
         <div className="project-card__actions">
           {project.video && (
-            <button className="icon-button" onClick={onOpenVideo} type="button">
+            <button className="icon-button" onClick={() => onOpenVideo()} type="button">
               <Play size={16} />
               {project.videoLabel?.[lang] ?? t.watchVideo}
+            </button>
+          )}
+          {project.walkthrough && (
+            <button className="icon-button" type="button" onClick={() => onOpenVideo({ ...project, ...project.walkthrough })}>
+              <Play size={16} />
+              {project.walkthrough.videoLabel[lang]}
             </button>
           )}
           {project.play && (
