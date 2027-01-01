@@ -253,3 +253,17 @@ html { scroll-behavior: smooth; }
 }
 
 .modal__video-note { margin: -6px 0 12px; font-size: .92rem; }
+
+.voyage-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5%;
+  padding: 5% 6%;
+  background: linear-gradient(150deg, #133762, #067f88);
+}
+.voyage-preview img {
+  aspect-ratio: 1 / 2;
+  border-radius: 9% / 4.5%;
+  box-shadow: 0 5px 12px #00152e55;
+}
+.project-gallery[data-stills] img { aspect-ratio: 1 / 2; object-fit: contain; }

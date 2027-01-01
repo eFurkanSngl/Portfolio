@@ -243,12 +243,31 @@ const copy = {
 
 const projects = [
   {
+    id: "tile-voyage",
+    title: "Tile Voyage",
+    status: { tr: "Android cihaz testi", en: "Android device testing" },
+    description: {
+      tr: "Yedi yuvalı tepsi dolmadan üç aynı taşı eşleştir. 30 bölüm için katmanlı tahtalar tasarladım. Bir tahtada açılışı sabit tutup altı kapalı çiftin yerini değiştirince botun 100 denemedeki çözüm sayısı 5’ten 11’e çıktı. Daily Voyage’da oyuncular yedi durakta deniz fenerine ilerliyor.",
+      en: "Match three identical tiles before the seven-slot tray fills up. I designed 30 layered boards. On one board, moving six covered pairs while keeping the opening fixed took the solver from 5 to 11 wins in 100 runs. Daily Voyage adds a seven-stop journey to the lighthouse.",
+    },
+    image: "tile-voyage-board.png",
+    gallery: ["home", "board", "daily", "islands", "ship", "win"].map(name => `tile-voyage-${name}.png`),
+    captions: {
+      tr: ["Ana menü", "Günlük tahta", "Deniz feneri rotası", "Ada koleksiyonu", "Yolculuk", "Günlük ödül"],
+      en: ["Home", "Daily board", "Lighthouse route", "Island collection", "Setting sail", "Daily reward"],
+    },
+    videoNote: { tr: "Unity test görüntüleri. Büyütmek için bir ekran seç.", en: "Unity test captures. Select a screen to enlarge it." },
+    tags: ["Unity", "C#", "Android", "Level Design"],
+    category: "Puzzle",
+    accent: "#0d9488",
+  },
+  {
     id: "sgl-game-studio-base",
     title: "SGL Game Studio Base",
     status: { tr: "Açık kaynak", en: "Open source" },
     description: {
-      tr: "Tile Voyage’da alttaki altı çiftin yerini değiştirince açılış aynı kaldı. Bot 100 denemede 5 yerine 11 çözüm buldu. Bu deneyi SGL Game Studio Base’in Second Brain arşivine ekledim. Yeni bir Unity projesinde 14 Codex becerisiyle çalışırken önceki testlerden onayladığım dersleri kullanıyor, oyuncunun neden geri döneceğini ve gelir modelini ilk tasarım görüşmesinde ele alıyorum.",
-      en: "In Tile Voyage, swapping six pairs of covered tiles left the opening moves unchanged. The bot solved the board 11 times in 100 attempts, up from 5. I added that experiment to Second Brain in SGL Game Studio Base. My 14 Codex skills for Unity now bring reviewed lessons into new projects, starting with why players would return and how the game might earn revenue.",
+      tr: "Yeni oyunlara Project Manager ile başlıyorum. 14 Codex becerisi, Second Brain’de kayıtlı altı dersten ilgili olanı tasarım ve kod görüşmelerine taşıyor. Örneğin Tile Voyage’da aynı ikonlu taşları nasıl ayırdığımız, yeni bir kart oyununda iki özdeş kartı ayrı izlemek için başlangıç noktası oluyor.",
+      en: "I start each game with Project Manager. Across 14 Codex skills, Second Brain brings six reviewed lessons into design and engineering discussions. For example, the way Tile Voyage tracks tiles with matching icons suggests how to keep two identical cards distinct in a new game.",
     },
     image: "sgl-game-studio-base.svg",
     evidenceImage: "sgl-test-scenes.jpg",
@@ -601,6 +620,7 @@ const otherProjects = projects.filter(({ id }) => !featuredGameIds.includes(id) 
 const projectById = new Map(projects.map((project) => [project.id, project]));
 
 const projectOrder = [
+  "tile-voyage",
   "unity-level-generator",
   "color-blast-match",
   "level-generator",
@@ -687,7 +707,7 @@ function App() {
       project={project}
       t={t}
       onOpenVideo={(clip = project) => {
-        recordPortfolioEvent("video_open", { projectId: project.id, label: project.title });
+        recordPortfolioEvent(clip.video ? "video_open" : "project_click", { projectId: project.id, label: clip.title });
         setVideo(clip);
       }}
       onOpenPending={() => setPendingOpen(true)}
@@ -1115,7 +1135,11 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
   return (
     <article className="project-card" id={`project-${project.id}`}>
       <div className="project-card__media">
-        {project.id === "sgl-unity-ci-cd"
+        {project.gallery && !project.video
+          ? <div className="voyage-preview">{project.gallery.slice(0, 3).map((src, index) => (
+              <img key={src} src={asset(src)} alt={project.captions[lang][index]} loading="lazy" />
+            ))}</div>
+          : project.id === "sgl-unity-ci-cd"
           ? <ReleaseDiagram lang={lang} />
           : project.id === "sgl-game-studio-base" && !project.evidenceImage
             ? <StudioWorkflowGraphic lang={lang} />
@@ -1133,6 +1157,11 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
           ))}
         </div>
         <div className="project-card__actions">
+          {project.gallery && !project.video && (
+            <button className="icon-button" onClick={() => onOpenVideo()} type="button">
+              <Eye size={16} />{lang === "tr" ? "Oyun ekranları" : "View screenshots"}
+            </button>
+          )}
           {project.video && (
             <button className="icon-button" onClick={() => onOpenVideo()} type="button">
               <Play size={16} />
@@ -1241,7 +1270,7 @@ function VideoModal({ onClose, project, lang, t }) {
         onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true"
         aria-labelledby="video-modal-title" aria-describedby={project.videoNote ? "video-modal-note" : undefined}
       >
-        <button ref={closeRef} className="modal__close" onClick={onClose} type="button" aria-label={lang === "tr" ? "Videoyu kapat" : "Close video"}>
+        <button ref={closeRef} className="modal__close" onClick={onClose} type="button" aria-label={lang === "tr" ? "Kapat" : "Close"}>
           <X size={20} />
         </button>
         <div className="modal__heading">
@@ -1249,21 +1278,21 @@ function VideoModal({ onClose, project, lang, t }) {
           <h3 id="video-modal-title">{project.title}</h3>
         </div>
         {project.videoNote && <p id="video-modal-note" className="modal__video-note">{project.videoNote[lang]}</p>}
-        <video controls autoPlay={!developerToolIds.includes(project.id)} playsInline preload="metadata" poster={asset(project.evidenceImage ?? project.image)}>
+        {project.video && <video controls autoPlay={!developerToolIds.includes(project.id)} playsInline preload="metadata" poster={asset(project.evidenceImage ?? project.image)}>
           <source src={asset(project.video)} type={type} />
           {project.subtitles && Object.entries(project.subtitles).map(([code, file]) => (
             <track key={code} kind="subtitles" src={asset(file)} srcLang={code}
               label={code === "tr" ? "Türkçe" : "English"} default={lang === code} />
           ))}
           {t.watchVideo}
-        </video>
+        </video>}
         {project.gallery?.length > 0 && (
-          <div className="project-gallery" aria-label={`${project.title} screenshots`}>
+          <div className="project-gallery" data-stills={!project.video || undefined} aria-label={project.title}>
             {project.gallery.map((image, index) => (
               <a href={asset(image)} key={image} target="_blank" rel="noreferrer">
                 <img
                   src={asset(image)}
-                  alt={`${project.title} screenshot ${index + 1}`}
+                  alt={project.captions?.[lang]?.[index] ?? `${project.title} screenshot ${index + 1}`}
                   loading="lazy"
                 />
               </a>
