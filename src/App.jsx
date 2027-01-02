@@ -254,10 +254,11 @@ const projects = [
       en: "One slot left. Tap two tiles in quick succession. Which one gets it? I reserve the slot on touch so the player can keep moving during animations. Across 30 levels and six islands, each move changes which tiles the player can uncover next.",
     },
     image: "tile-voyage-cover.jpg",
-    gallery: ["home", "board", "daily", "islands", "ship", "win"].map(name => `tile-voyage-${name}.png`),
+    previewStart: 2,
+    gallery: ["level25", "combo", "home", "board", "daily", "islands", "ship", "win"].map(name => `tile-voyage-${name}.png`),
     captions: {
-      tr: ["Ana menü", "Günlük tahta", "Deniz feneri rotası", "Ada koleksiyonu", "Yolculuk", "Günlük ödül"],
-      en: ["Home", "Daily board", "Lighthouse route", "Island collection", "Setting sail", "Daily reward"],
+      tr: ["Bölüm 25 · Katmanlı tahta", "Bölüm 25 · Art arda eşleşmeler", "Ana menü", "Günlük tahta", "Deniz feneri rotası", "Ada koleksiyonu", "Yolculuk", "Günlük ödül"],
+      en: ["Level 25 · Layered board", "Level 25 · Consecutive matches", "Home", "Daily board", "Lighthouse route", "Island collection", "Setting sail", "Daily reward"],
     },
     videoNote: { tr: "Unity test görüntüleri. Büyütmek için bir ekran seç.", en: "Unity test captures. Select a screen to enlarge it." },
     tags: ["Unity", "C#", "Android", "Level Design"],
@@ -1139,8 +1140,8 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
     <article className="project-card" id={`project-${project.id}`}>
       <div className="project-card__media">
         {project.gallery && (!project.video || project.id === "tile-voyage")
-          ? <div className="voyage-preview">{project.gallery.slice(0, 3).map((src, index) => (
-              <img key={src} src={asset(src)} alt={project.captions[lang][index]} loading="lazy" />
+          ? <div className="voyage-preview">{project.gallery.slice(project.previewStart ?? 0, (project.previewStart ?? 0) + 3).map((src, index) => (
+              <img key={src} src={asset(src)} alt={project.captions[lang][(project.previewStart ?? 0) + index]} loading="lazy" />
             ))}</div>
           : project.id === "sgl-unity-ci-cd"
           ? <ReleaseDiagram lang={lang} />
