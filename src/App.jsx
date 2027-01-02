@@ -245,12 +245,15 @@ const projects = [
   {
     id: "tile-voyage",
     title: "Tile Voyage",
-    status: { tr: "Android cihaz testi", en: "Android device testing" },
+    status: { tr: "Google Play ve App Store için hazırlanıyor", en: "In development for Google Play and the App Store" },
+    video: "tile-voyage-trailer.mp4",
+    videoLabel: {tr:"Fragmanı izle",en:"Watch trailer"},
+    walkthrough: {video:"tile-voyage-play.mp4", title:"Tile Voyage · Level 25", videoLabel:{tr:"Oynanış",en:"Gameplay"},videoNote:{tr:"Unity’de otomatik çözümle kesintisiz bölüm kaydı.",en:"Uncut Unity capture using an automated solution."}},
     description: {
       tr: "Yedi yuvalı tepsi dolmadan üç aynı taşı eşleştir. 30 bölüm için katmanlı tahtalar tasarladım. Bir tahtada açılışı sabit tutup altı kapalı çiftin yerini değiştirince botun 100 denemedeki çözüm sayısı 5’ten 11’e çıktı. Daily Voyage’da oyuncular yedi durakta deniz fenerine ilerliyor.",
       en: "Match three identical tiles before the seven-slot tray fills up. I designed 30 layered boards. On one board, moving six covered pairs while keeping the opening fixed took the solver from 5 to 11 wins in 100 runs. Daily Voyage adds a seven-stop journey to the lighthouse.",
     },
-    image: "tile-voyage-board.png",
+    image: "tile-voyage-cover.jpg",
     gallery: ["home", "board", "daily", "islands", "ship", "win"].map(name => `tile-voyage-${name}.png`),
     captions: {
       tr: ["Ana menü", "Günlük tahta", "Deniz feneri rotası", "Ada koleksiyonu", "Yolculuk", "Günlük ödül"],
@@ -266,8 +269,8 @@ const projects = [
     title: "SGL Game Studio Base",
     status: { tr: "Açık kaynak", en: "Open source" },
     description: {
-      tr: "Yeni oyunlara Project Manager ile başlıyorum. 14 Codex becerisi, Second Brain’de kayıtlı altı dersten ilgili olanı tasarım ve kod görüşmelerine taşıyor. Örneğin Tile Voyage’da aynı ikonlu taşları nasıl ayırdığımız, yeni bir kart oyununda iki özdeş kartı ayrı izlemek için başlangıç noktası oluyor.",
-      en: "I start each game with Project Manager. Across 14 Codex skills, Second Brain brings six reviewed lessons into design and engineering discussions. For example, the way Tile Voyage tracks tiles with matching icons suggests how to keep two identical cards distinct in a new game.",
+      tr: "Yeni oyunlara Project Manager ile başlıyorum. 14 Codex becerisi, Second Brain’de kayıtlı yedi dersten ilgili olanı tasarım ve kod görüşmelerine taşıyor. Örneğin Tile Voyage’da aynı ikonlu taşları nasıl ayırdığımız, yeni bir kart oyununda iki özdeş kartı ayrı izlemek için başlangıç noktası oluyor.",
+      en: "I start each game with Project Manager. Across 14 Codex skills, Second Brain brings seven reviewed lessons into design and engineering discussions. For example, the way Tile Voyage tracks tiles with matching icons suggests how to keep two identical cards distinct in a new game.",
     },
     image: "sgl-game-studio-base.svg",
     evidenceImage: "sgl-test-scenes.jpg",
@@ -1135,7 +1138,7 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
   return (
     <article className="project-card" id={`project-${project.id}`}>
       <div className="project-card__media">
-        {project.gallery && !project.video
+        {project.gallery && (!project.video || project.id === "tile-voyage")
           ? <div className="voyage-preview">{project.gallery.slice(0, 3).map((src, index) => (
               <img key={src} src={asset(src)} alt={project.captions[lang][index]} loading="lazy" />
             ))}</div>
@@ -1157,6 +1160,8 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
           ))}
         </div>
         <div className="project-card__actions">
+          {project.id === "tile-voyage" && <a className="icon-button" onClick={() => trackProjectClick("architecture")} href={asset(lang === "tr" ? "tile-voyage-tr.html" : "tile-voyage.html")}>
+            {lang === "tr" ? "Oyun ve mimari" : "Game & architecture"}</a>}
           {project.gallery && !project.video && (
             <button className="icon-button" onClick={() => onOpenVideo()} type="button">
               <Eye size={16} />{lang === "tr" ? "Oyun ekranları" : "View screenshots"}
