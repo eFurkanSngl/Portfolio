@@ -267,3 +267,21 @@ html { scroll-behavior: smooth; }
   box-shadow: 0 5px 12px #00152e55;
 }
 .project-gallery[data-stills] img { aspect-ratio: 1 / 2; object-fit: contain; }
+
+.voyage-stores{display:flex;gap:8px;flex-wrap:wrap}
+.voyage-stores button:disabled{flex:1 1 110px;display:grid;gap:3px;text-align:left;background:#162943;color:white;border:none;border-radius:10px;padding:10px 14px;font:600 15px/1.2 system-ui;opacity:1;cursor:default}
+.voyage-stores small{color:#9be6dc;font-size:12px;font-weight:500}
+
+.reel--tile-voyage{--stage:#78d9df;--rail:#32acb9;--trim:#ffe599}
+.reel--tile-voyage .reel__caption h2{font-size:clamp(2rem,10.7cqw,5rem)}
+.reel__picks button:first-child span{background:#78d9df}
+.reel__picks button:nth-child(2) span{background:#ffa57d}
+.section--projects [aria-labelledby="featured-games-title"] .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#project-tile-voyage{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.12fr;align-items:center;background:#effaf8}
+#project-tile-voyage .project-card__media{align-self:stretch;display:grid}
+#project-tile-voyage .voyage-preview{align-items:center}
+#project-tile-voyage .voyage-preview img{object-fit:contain}
+#project-tile-voyage .project-card__actions a{background:#133762;color:white}
+@media(max-width:800px){
+#project-tile-voyage,.section--projects [aria-labelledby="featured-games-title"] .project-grid{grid-template-columns:1fr}
+}

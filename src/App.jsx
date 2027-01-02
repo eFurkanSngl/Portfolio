@@ -245,13 +245,13 @@ const projects = [
   {
     id: "tile-voyage",
     title: "Tile Voyage",
-    status: { tr: "Google Play ve App Store için hazırlanıyor", en: "In development for Google Play and the App Store" },
+    status: { tr: "Android · Dahili test", en: "Android · Internal testing" },
     video: "tile-voyage-trailer.mp4",
     videoLabel: {tr:"Fragmanı izle",en:"Watch trailer"},
     walkthrough: {video:"tile-voyage-play.mp4", title:"Tile Voyage · Level 25", videoLabel:{tr:"Oynanış",en:"Gameplay"},videoNote:{tr:"Unity’de otomatik çözümle kesintisiz bölüm kaydı.",en:"Uncut Unity capture using an automated solution."}},
     description: {
-      tr: "Yedi yuvalı tepsi dolmadan üç aynı taşı eşleştir. 30 bölüm için katmanlı tahtalar tasarladım. Bir tahtada açılışı sabit tutup altı kapalı çiftin yerini değiştirince botun 100 denemedeki çözüm sayısı 5’ten 11’e çıktı. Daily Voyage’da oyuncular yedi durakta deniz fenerine ilerliyor.",
-      en: "Match three identical tiles before the seven-slot tray fills up. I designed 30 layered boards. On one board, moving six covered pairs while keeping the opening fixed took the solver from 5 to 11 wins in 100 runs. Daily Voyage adds a seven-stop journey to the lighthouse.",
+      tr: "Tepside tek yer kaldı. İki taşa peş peşe dokunursan hangisi gider? Unity’de bu kararı dokunma anında vererek animasyon sürerken de oyunu akıcı tuttum. 30 bölüm ve altı ada boyunca oyuncu her hamlede hangi taşın altını açacağını seçiyor.",
+      en: "One slot left. Tap two tiles in quick succession. Which one gets it? I reserve the slot on touch so the player can keep moving during animations. Across 30 levels and six islands, each move changes which tiles the player can uncover next.",
     },
     image: "tile-voyage-cover.jpg",
     gallery: ["home", "board", "daily", "islands", "ship", "win"].map(name => `tile-voyage-${name}.png`),
@@ -617,13 +617,12 @@ const focusItems = [
   },
 ];
 
-const featuredGameIds = ["car-stack", "fill-the-block"];
+const featuredGameIds = ["tile-voyage", "car-stack", "fill-the-block"];
 const developerToolIds = ["sgl-game-studio-base", "sgl-unity-ci-cd"];
 const otherProjects = projects.filter(({ id }) => !featuredGameIds.includes(id) && !developerToolIds.includes(id));
 const projectById = new Map(projects.map((project) => [project.id, project]));
 
 const projectOrder = [
-  "tile-voyage",
   "unity-level-generator",
   "color-blast-match",
   "level-generator",
@@ -639,6 +638,7 @@ const projectOrder = [
 ];
 
 const showcaseGames = [
+  { id: "tile-voyage", loop: "voyage-loop.mp4", poster: "tile-voyage.webp" },
   { id: "car-stack", loop: "car-stack-loop.mp4", poster: "car-stack-preview.webp" },
   { id: "color-blast-match", loop: "color-blast-loop.mp4", poster: "ColorBlastMatch.webp" },
 ].map((game) => ({ ...game, project: projects.find((project) => project.id === game.id) }));
@@ -1038,7 +1038,7 @@ function GameShowcase({ lang, onDetails, onWatch }) {
         <div className="reel__caption" aria-live="polite">
           <span>{game.project.status[lang]}</span>
           <h2>{game.project.title}</h2>
-          <button type="button" onClick={() => onWatch(game.project)}><Play size={15} fill="currentColor" />{tr ? "Oynanışı izle" : "Watch gameplay"}</button>
+          <button type="button" onClick={() => onWatch(game.project)}><Play size={15} fill="currentColor" />{game.project.videoLabel?.[lang] ?? (tr ? "Oynanışı izle" : "Watch gameplay")}</button>
         </div>
         <button className="reel__pause" type="button" onClick={() => setPaused(!paused)}
           aria-label={paused ? (tr ? "Önizlemeyi oynat" : "Play preview") : (tr ? "Önizlemeyi duraklat" : "Pause preview")}>
@@ -1159,6 +1159,11 @@ function ProjectCard({ lang, onOpenPending, onOpenVideo, onTrackEvent, project, 
             <span key={tag}>{tag}</span>
           ))}
         </div>
+        {project.id === "tile-voyage" && <div className="voyage-stores">
+          {["Google Play", "App Store"].map(name => <button key={name} type="button" disabled>
+            <strong>{name}</strong><small>{lang === "tr" ? "Hazırlanıyor" : "Coming soon"}</small>
+          </button>)}
+        </div>}
         <div className="project-card__actions">
           {project.id === "tile-voyage" && <a className="icon-button" onClick={() => trackProjectClick("architecture")} href={asset(lang === "tr" ? "tile-voyage-tr.html" : "tile-voyage.html")}>
             {lang === "tr" ? "Oyun ve mimari" : "Game & architecture"}</a>}
